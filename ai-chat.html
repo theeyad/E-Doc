@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Chat Assistant - E-Doc</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -93,11 +94,11 @@
                 
                 <div class="dashboard-header-right">
                     <div class="chat-controls">
-                        <button class="dashboard-btn dashboard-btn-outline" onclick="clearChat()">
+                        <button class="dashboard-btn dashboard-btn-outline" id="clear-chat-btn">
                             <i class="fas fa-trash"></i>
                             Clear Chat
                         </button>
-                        <button class="dashboard-btn dashboard-btn-outline" onclick="exportChat()">
+                        <button class="dashboard-btn dashboard-btn-outline" id="export-chat-btn">
                             <i class="fas fa-download"></i>
                             Export
                         </button>
@@ -129,18 +130,6 @@
                     
                     <div class="dashboard-section-content">
                         <div class="chat-container">
-                            <!-- Chat Header -->
-                            <div class="chat-header">
-                                <div class="chat-status">
-                                    <span class="status-indicator online"></span>
-                                    <span class="status-text">AI Assistant Online</span>
-                                </div>
-                                <div class="chat-info">
-                                    <span class="chat-model">GPT-3.5 Medical</span>
-                                    <span class="chat-version">v2.1</span>
-                                </div>
-                            </div>
-
                             <!-- Chat Messages -->
                             <div class="chat-messages" id="chat-messages">
                                 <!-- Welcome message -->
@@ -158,7 +147,6 @@
                                                 <li>Medical terminology clarification</li>
                                                 <li>Research and case studies</li>
                                             </ul>
-                                            <strong>Note:</strong> I provide educational information only and cannot replace professional medical advice. Always consult with qualified healthcare providers for diagnosis and treatment.
                                         </div>
                                         <div class="message-time">Just now</div>
                                     </div>
@@ -174,21 +162,21 @@
                                         placeholder="Ask me anything about medical topics..."
                                         rows="1"
                                     ></textarea>
-                                    <button type="button" class="chat-send-btn" onclick="sendMessage()">
+                                    <button type="button" class="chat-send-btn" id="send-message-btn">
                                         <i class="fas fa-paper-plane"></i>
                                     </button>
                                 </div>
                                 <div class="chat-suggestions">
-                                    <button class="suggestion-btn" onclick="useSuggestion('What are the common symptoms of diabetes?')">
+                                    <button class="suggestion-btn" data-suggestion="What are the common symptoms of diabetes?">
                                         Diabetes symptoms
                                     </button>
-                                    <button class="suggestion-btn" onclick="useSuggestion('Explain hypertension treatment options')">
+                                    <button class="suggestion-btn" data-suggestion="Explain hypertension treatment options">
                                         Hypertension treatment
                                     </button>
-                                    <button class="suggestion-btn" onclick="useSuggestion('What is the difference between MRI and CT scan?')">
+                                    <button class="suggestion-btn" data-suggestion="What is the difference between MRI and CT scan?">
                                         MRI vs CT scan
                                     </button>
-                                    <button class="suggestion-btn" onclick="useSuggestion('Common side effects of antibiotics')">
+                                    <button class="suggestion-btn" data-suggestion="Common side effects of antibiotics">
                                         Antibiotic side effects
                                     </button>
                                 </div>
@@ -221,15 +209,15 @@
                                     </div>
                                 </div>
                                 <div class="quick-actions">
-                                    <button class="dashboard-btn dashboard-btn-outline" onclick="generateReport()">
+                                    <button class="dashboard-btn dashboard-btn-outline" id="generate-report-btn">
                                         <i class="fas fa-file-medical"></i>
                                         Generate Report
                                     </button>
-                                    <button class="dashboard-btn dashboard-btn-outline" onclick="scheduleFollowUp()">
+                                    <button class="dashboard-btn dashboard-btn-outline" id="schedule-followup-btn">
                                         <i class="fas fa-calendar-plus"></i>
                                         Schedule Follow-up
                                     </button>
-                                    <button class="dashboard-btn dashboard-btn-outline" onclick="addToNotes()">
+                                    <button class="dashboard-btn dashboard-btn-outline" id="add-to-notes-btn">
                                         <i class="fas fa-sticky-note"></i>
                                         Add to Notes
                                     </button>

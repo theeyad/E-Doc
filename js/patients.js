@@ -259,6 +259,24 @@ function initializeModals() {
         newPatientBtn.addEventListener('click', () => showNewPatientModal());
     }
     
+    // Add event listeners for buttons
+    const importPatientsBtn = document.getElementById('import-patients-btn');
+    if (importPatientsBtn) {
+        importPatientsBtn.addEventListener('click', importPatients);
+    }
+    
+    const exportPatientsBtn = document.getElementById('export-patients-btn');
+    if (exportPatientsBtn) {
+        exportPatientsBtn.addEventListener('click', exportPatients);
+    }
+    
+    const cancelPatientBtn = document.getElementById('cancel-patient-btn');
+    if (cancelPatientBtn) {
+        cancelPatientBtn.addEventListener('click', function() {
+            closeModal('new-patient-modal');
+        });
+    }
+    
     // Close modals when clicking outside
     window.addEventListener('click', function(event) {
         if (event.target.classList.contains('modal')) {
@@ -439,22 +457,29 @@ function formatDate(dateString) {
     });
 }
 
+// Close modal function
+function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
+
 // Utility function to show notifications
 function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
     notification.className = `notification ${type}`;
-    notification.textContent = message;
+    notification.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+        <span>${message}</span>
+    `;
     
     document.body.appendChild(notification);
     
+    // Auto-remove after 3 seconds
     setTimeout(() => {
-        notification.classList.add('show');
-    }, 100);
-    
-    setTimeout(() => {
-        notification.classList.remove('show');
-        setTimeout(() => {
-            document.body.removeChild(notification);
-        }, 300);
+        if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+        }
     }, 3000);
 }

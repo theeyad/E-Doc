@@ -417,12 +417,12 @@ function updatePasswordStrengthIndicator(strength) {
 
 // Redirect After Login
 function redirectAfterLogin(userRole) {
-    let redirectUrl = '/dashboard.html';
+    let redirectUrl = '/dashboard-new.html';
     
     // Role-based redirects
     switch (userRole) {
         case 'doctor':
-            redirectUrl = '/dashboard.html';
+            redirectUrl = '/dashboard-new.html';
             break;
         case 'patient':
             redirectUrl = '/ai-tools.html';
@@ -431,10 +431,10 @@ function redirectAfterLogin(userRole) {
             redirectUrl = '/reports.html';
             break;
         case 'admin':
-            redirectUrl = '/dashboard.html';
+            redirectUrl = '/dashboard-new.html';
             break;
         default:
-            redirectUrl = '/dashboard.html';
+            redirectUrl = '/dashboard-new.html';
     }
     
     window.location.href = redirectUrl;

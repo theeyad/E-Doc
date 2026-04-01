@@ -383,13 +383,30 @@ function updateStatElement(id, value) {
 
 // Initialize modals
 function initializeModals() {
-    // New appointment modal
-    const newAppointmentBtn = document.querySelector('.btn-primary');
-    if (newAppointmentBtn) {
-        newAppointmentBtn.addEventListener('click', () => showNewAppointmentModal());
+    const newAppointmentForm = document.getElementById('new-appointment-form');
+    if (newAppointmentForm) {
+        newAppointmentForm.addEventListener('submit', handleNewAppointment);
     }
     
-    // Close modals when clicking outside
+    const editAppointmentForm = document.getElementById('edit-appointment-form');
+    if (editAppointmentForm) {
+        editAppointmentForm.addEventListener('submit', handleEditAppointment);
+    }
+    
+    // Add event listeners for buttons
+    const bulkActionsBtn = document.getElementById('bulk-actions-btn');
+    if (bulkActionsBtn) {
+        bulkActionsBtn.addEventListener('click', bulkActions);
+    }
+    
+    const cancelAppointmentBtn = document.getElementById('cancel-appointment-btn');
+    if (cancelAppointmentBtn) {
+        cancelAppointmentBtn.addEventListener('click', function() {
+            closeModal('new-appointment-modal');
+        });
+    }
+    
+    // Close modal when clicking outside
     window.addEventListener('click', function(event) {
         if (event.target.classList.contains('modal')) {
             event.target.style.display = 'none';
@@ -535,22 +552,34 @@ function nextMonth() {
     console.log('Next month clicked');
 }
 
+// Bulk actions function
+function bulkActions() {
+    showNotification('Bulk actions feature coming soon!', 'info');
+}
+
+// Close modal function
+function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
+
 // Utility function to show notifications
 function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
     notification.className = `notification ${type}`;
-    notification.textContent = message;
+    notification.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+        <span>${message}</span>
+    `;
     
     document.body.appendChild(notification);
     
+    // Auto-remove after 3 seconds
     setTimeout(() => {
-        notification.classList.add('show');
-    }, 100);
-    
-    setTimeout(() => {
-        notification.classList.remove('show');
-        setTimeout(() => {
-            document.body.removeChild(notification);
-        }, 300);
+        if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+        }
     }, 3000);
 }

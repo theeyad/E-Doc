@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analytics - E-Doc</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -99,7 +100,7 @@
                             <option value="90">Last 3 Months</option>
                             <option value="365">Last Year</option>
                         </select>
-                        <button class="dashboard-btn dashboard-btn-outline" onclick="exportAnalytics()">
+                        <button class="dashboard-btn dashboard-btn-outline" id="export-analytics-btn">
                             <i class="fas fa-download"></i>
                             Export
                         </button>

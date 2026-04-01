@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Reports - E-Doc</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -97,7 +98,7 @@
                             <i class="fas fa-plus"></i>
                             New Report
                         </button>
-                        <button class="dashboard-btn dashboard-btn-outline" onclick="importReports()">
+                        <button class="dashboard-btn dashboard-btn-outline" id="import-reports-btn">
                             <i class="fas fa-upload"></i>
                             Import
                         </button>
@@ -144,11 +145,11 @@
                                         <p>Support for PDF, DOC, images, and DICOM files</p>
                                         <p class="upload-formats">Accepted formats: PDF, DOC, DOCX, JPG, PNG, DICOM</p>
                                     </div>
-                                    <button class="upload-btn dashboard-btn dashboard-btn-outline" onclick="triggerFileUpload()">
+                                    <button class="upload-btn dashboard-btn dashboard-btn-outline" id="trigger-file-upload-btn">
                                         <i class="fas fa-folder-open"></i>
                                         Choose Files
                                     </button>
-                                    <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.dcm" style="display: none;">
+                                    <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.dcm" class="file-input-hidden">
                                 </div>
                                 <div class="uploaded-files" id="uploaded-files"></div>
                             </div>
@@ -313,11 +314,11 @@
                                         <i class="fas fa-magic"></i>
                                         Generate AI Report
                                     </button>
-                                    <button type="button" class="dashboard-btn dashboard-btn-outline" onclick="previewReport()">
+                                    <button type="button" class="dashboard-btn dashboard-btn-outline" id="preview-report-btn">
                                         <i class="fas fa-eye"></i>
                                         Preview
                                     </button>
-                                    <button type="button" class="dashboard-btn dashboard-btn-outline" onclick="saveAsDraft()">
+                                    <button type="button" class="dashboard-btn dashboard-btn-outline" id="save-as-draft-btn">
                                         <i class="fas fa-save"></i>
                                         Save as Draft
                                     </button>
@@ -332,7 +333,7 @@
                                 <div class="dashboard-card-icon">
                                     <i class="fas fa-history"></i>
                                 </div>
-                                <a href="#" class="dashboard-card-action" onclick="viewAllReports()">View All</a>
+                                <a href="#" class="dashboard-card-action" id="view-all-reports-btn">View All</a>
                             </div>
                             <div class="recent-reports" id="recent-reports">
                                 <!-- Recent reports will be populated by JavaScript -->
@@ -353,17 +354,17 @@
             </div>
             <div class="modal-body">
                 <div class="quick-report-options">
-                    <div class="quick-option" onclick="quickReport('consultation')">
+                    <div class="quick-option" data-report-type="consultation">
                         <i class="fas fa-stethoscope"></i>
                         <h4>Quick Consultation</h4>
                         <p>Generate a basic consultation report</p>
                     </div>
-                    <div class="quick-option" onclick="quickReport('diagnostic')">
+                    <div class="quick-option" data-report-type="diagnostic">
                         <i class="fas fa-search"></i>
                         <h4>Quick Diagnostic</h4>
                         <p>Generate a diagnostic report</p>
                     </div>
-                    <div class="quick-option" onclick="quickReport('imaging')">
+                    <div class="quick-option" data-report-type="imaging">
                         <i class="fas fa-x-ray"></i>
                         <h4>Imaging Report</h4>
                         <p>Generate an imaging analysis report</p>

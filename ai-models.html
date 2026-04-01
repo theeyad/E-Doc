@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Models - E-Doc</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
+
 <body>
     <div class="dashboard-container">
         <!-- Sidebar Navigation -->
@@ -17,7 +20,7 @@
                     <span>E-Doc</span>
                 </a>
             </div>
-            
+
             <nav class="dashboard-nav-menu">
                 <div class="dashboard-nav-section">
                     <div class="dashboard-nav-section-title">Main</div>
@@ -46,7 +49,7 @@
                         </a>
                     </div>
                 </div>
-                
+
                 <div class="dashboard-nav-section">
                     <div class="dashboard-nav-section-title">Management</div>
                     <div class="dashboard-nav-item">
@@ -82,7 +85,7 @@
             <!-- Dashboard Header -->
             <header class="dashboard-header">
                 <div class="dashboard-header-left">
-                    <button class="dashboard-mobile-toggle dashboard-hidden-mobile">
+                    <button class="dashboard-mobile-toggle">
                         <i class="fas fa-bars"></i>
                     </button>
                     <div class="dashboard-breadcrumb">
@@ -90,13 +93,13 @@
                         <span>AI Models</span>
                     </div>
                 </div>
-                
+
                 <div class="dashboard-header-right">
                     <div class="dashboard-search">
                         <i class="fas fa-search"></i>
                         <input type="text" placeholder="Search AI models...">
                     </div>
-                    
+
                     <div class="dashboard-user-menu">
                         <button class="dashboard-user-btn">
                             <div class="dashboard-user-avatar">JD</div>
@@ -115,12 +118,13 @@
 
             <!-- AI Models Content -->
             <div class="dashboard-content">
-                <section class="dashboard-section">
+                <!-- Main Models List Section -->
+                <section class="dashboard-section" id="models-list-section">
                     <div class="dashboard-section-header">
                         <h2 class="dashboard-section-title">Available AI Models</h2>
                         <p class="dashboard-section-subtitle">Advanced AI-powered medical assistance tools</p>
                     </div>
-                    
+
                     <div class="dashboard-section-content">
                         <!-- Model Categories -->
                         <div class="model-categories">
@@ -139,31 +143,27 @@
                                     <div class="model-icon">
                                         <i class="fas fa-stethoscope"></i>
                                     </div>
-                                    <div class="model-status active">Active</div>
                                 </div>
                                 <div class="model-content">
-                                    <h3 class="model-title">Diagnostic AI Assistant</h3>
-                                    <p class="model-description">Advanced diagnostic assistance using machine learning algorithms trained on millions of medical cases.</p>
+                                    <h3 class="model-title">Hypertension</h3>
+                                    <p class="model-description">Hypertension Risk Predictor.</p>
                                     <div class="model-metrics">
                                         <div class="metric">
                                             <span class="metric-label">Accuracy</span>
-                                            <span class="metric-value">94.2%</span>
+                                            <span class="metric-value">96.06%</span>
                                         </div>
                                         <div class="metric">
                                             <span class="metric-label">Response Time</span>
-                                            <span class="metric-value">2.3s</span>
+                                            <span class="metric-value">10s</span>
                                         </div>
                                     </div>
-                                    <div class="model-actions">
-                                        <button class="dashboard-btn dashboard-btn-primary" onclick="launchModel('diagnostic')">
-                                            <i class="fas fa-play"></i>
-                                            Launch Model
-                                        </button>
-                                        <button class="dashboard-btn dashboard-btn-outline" onclick="viewModelDetails('diagnostic')">
-                                            <i class="fas fa-info-circle"></i>
-                                            Details
-                                        </button>
-                                    </div>
+                                </div>
+                                <div class="model-actions">
+                                    <button class="dashboard-btn dashboard-btn-primary"
+                                        onclick="launchModel('hypertension')">
+                                        <i class="fas fa-play"></i>
+                                        Launch Model
+                                    </button>
                                 </div>
                             </div>
 
@@ -173,31 +173,27 @@
                                     <div class="model-icon">
                                         <i class="fas fa-x-ray"></i>
                                     </div>
-                                    <div class="model-status active">Active</div>
                                 </div>
                                 <div class="model-content">
-                                    <h3 class="model-title">Medical Imaging Analyzer</h3>
-                                    <p class="model-description">Computer vision AI for analyzing X-rays, MRIs, CT scans, and ultrasound images with high accuracy.</p>
+                                    <h3 class="model-title">Brain Cancer</h3>
+                                    <p class="model-description">Brain Cancer Classifier.</p>
                                     <div class="model-metrics">
                                         <div class="metric">
                                             <span class="metric-label">Accuracy</span>
-                                            <span class="metric-value">96.8%</span>
+                                            <span class="metric-value">97.3%</span>
                                         </div>
                                         <div class="metric">
-                                            <span class="metric-label">Processing Time</span>
-                                            <span class="metric-value">5.1s</span>
+                                            <span class="metric-label">Response Time</span>
+                                            <span class="metric-value">8s</span>
                                         </div>
                                     </div>
-                                    <div class="model-actions">
-                                        <button class="dashboard-btn dashboard-btn-primary" onclick="launchModel('imaging')">
-                                            <i class="fas fa-play"></i>
-                                            Launch Model
-                                        </button>
-                                        <button class="dashboard-btn dashboard-btn-outline" onclick="viewModelDetails('imaging')">
-                                            <i class="fas fa-info-circle"></i>
-                                            Details
-                                        </button>
-                                    </div>
+                                </div>
+                                <div class="model-actions">
+                                    <button class="dashboard-btn dashboard-btn-primary"
+                                        onclick="launchModel('brain-cancer')">
+                                        <i class="fas fa-play"></i>
+                                        Launch Model
+                                    </button>
                                 </div>
                             </div>
 
@@ -207,31 +203,27 @@
                                     <div class="model-icon">
                                         <i class="fas fa-pills"></i>
                                     </div>
-                                    <div class="model-status active">Active</div>
                                 </div>
                                 <div class="model-content">
-                                    <h3 class="model-title">Treatment Planner</h3>
-                                    <p class="model-description">AI-powered treatment recommendations based on patient history and current medical guidelines.</p>
+                                    <h3 class="model-title">Stroke</h3>
+                                    <p class="model-description">Stroke Risk Predictor.</p>
                                     <div class="model-metrics">
                                         <div class="metric">
-                                            <span class="metric-label">Success Rate</span>
-                                            <span class="metric-value">89.5%</span>
+                                            <span class="metric-label">Accuracy</span>
+                                            <span class="metric-value">99.1%</span>
                                         </div>
                                         <div class="metric">
-                                            <span class="metric-label">Update Frequency</span>
-                                            <span class="metric-value">Daily</span>
+                                            <span class="metric-label">Response Time</span>
+                                            <span class="metric-value">6s</span>
                                         </div>
                                     </div>
-                                    <div class="model-actions">
-                                        <button class="dashboard-btn dashboard-btn-primary" onclick="launchModel('treatment')">
-                                            <i class="fas fa-play"></i>
-                                            Launch Model
-                                        </button>
-                                        <button class="dashboard-btn dashboard-btn-outline" onclick="viewModelDetails('treatment')">
-                                            <i class="fas fa-info-circle"></i>
-                                            Details
-                                        </button>
-                                    </div>
+                                </div>
+                                <div class="model-actions">
+                                    <button class="dashboard-btn dashboard-btn-primary"
+                                        onclick="launchModel('treatment')">
+                                        <i class="fas fa-play"></i>
+                                        Launch Model
+                                    </button>
                                 </div>
                             </div>
 
@@ -241,31 +233,27 @@
                                     <div class="model-icon">
                                         <i class="fas fa-exclamation-triangle"></i>
                                     </div>
-                                    <div class="model-status active">Active</div>
                                 </div>
                                 <div class="model-content">
-                                    <h3 class="model-title">Drug Interaction Checker</h3>
-                                    <p class="model-description">Real-time drug interaction analysis and contraindication checking for patient safety.</p>
+                                    <h3 class="model-title">Diabetes</h3>
+                                    <p class="model-description">Diabetes Prediction Model.</p>
                                     <div class="model-metrics">
                                         <div class="metric">
-                                            <span class="metric-label">Database Size</span>
-                                            <span class="metric-value">50K+ Drugs</span>
+                                            <span class="metric-label">Accuracy</span>
+                                            <span class="metric-value">96.8%</span>
                                         </div>
                                         <div class="metric">
                                             <span class="metric-label">Response Time</span>
-                                            <span class="metric-value">0.8s</span>
+                                            <span class="metric-value">10s</span>
                                         </div>
                                     </div>
-                                    <div class="model-actions">
-                                        <button class="dashboard-btn dashboard-btn-primary" onclick="launchModel('drug-interaction')">
-                                            <i class="fas fa-play"></i>
-                                            Launch Model
-                                        </button>
-                                        <button class="dashboard-btn dashboard-btn-outline" onclick="viewModelDetails('drug-interaction')">
-                                            <i class="fas fa-info-circle"></i>
-                                            Details
-                                        </button>
-                                    </div>
+                                </div>
+                                <div class="model-actions">
+                                    <button class="dashboard-btn dashboard-btn-primary"
+                                        onclick="launchModel('drug-interaction')">
+                                        <i class="fas fa-play"></i>
+                                        Launch Model
+                                    </button>
                                 </div>
                             </div>
 
@@ -275,31 +263,27 @@
                                     <div class="model-icon">
                                         <i class="fas fa-microscope"></i>
                                     </div>
-                                    <div class="model-status active">Active</div>
                                 </div>
                                 <div class="model-content">
-                                    <h3 class="model-title">Medical Research Assistant</h3>
-                                    <p class="model-description">AI-powered research tool for analyzing medical literature and clinical trial data.</p>
+                                    <h3 class="model-title">Cardiovascular</h3>
+                                    <p class="model-description">Cardiovascular Disease Predictor.</p>
                                     <div class="model-metrics">
                                         <div class="metric">
-                                            <span class="metric-label">Papers Analyzed</span>
-                                            <span class="metric-value">2M+</span>
+                                            <span class="metric-label">Accuracy</span>
+                                            <span class="metric-value">98.2%</span>
                                         </div>
                                         <div class="metric">
-                                            <span class="metric-label">Update Frequency</span>
-                                            <span class="metric-value">Real-time</span>
+                                            <span class="metric-label">Response Time</span>
+                                            <span class="metric-value">7.5s</span>
                                         </div>
                                     </div>
-                                    <div class="model-actions">
-                                        <button class="dashboard-btn dashboard-btn-primary" onclick="launchModel('research')">
-                                            <i class="fas fa-play"></i>
-                                            Launch Model
-                                        </button>
-                                        <button class="dashboard-btn dashboard-btn-outline" onclick="viewModelDetails('research')">
-                                            <i class="fas fa-info-circle"></i>
-                                            Details
-                                        </button>
-                                    </div>
+                                </div>
+                                <div class="model-actions">
+                                    <button class="dashboard-btn dashboard-btn-primary"
+                                        onclick="launchModel('research')">
+                                        <i class="fas fa-play"></i>
+                                        Launch Model
+                                    </button>
                                 </div>
                             </div>
 
@@ -309,32 +293,175 @@
                                     <div class="model-icon">
                                         <i class="fas fa-clipboard-list"></i>
                                     </div>
-                                    <div class="model-status active">Active</div>
                                 </div>
                                 <div class="model-content">
-                                    <h3 class="model-title">Symptom Checker</h3>
-                                    <p class="model-description">Intelligent symptom analysis and preliminary assessment based on patient-reported symptoms.</p>
+                                    <h3 class="model-title">Lung and Colon Cancer</h3>
+                                    <p class="model-description">Lung and Colon Cancer Classifier.</p>
                                     <div class="model-metrics">
                                         <div class="metric">
                                             <span class="metric-label">Accuracy</span>
-                                            <span class="metric-value">91.3%</span>
+                                            <span class="metric-value">95.9%</span>
                                         </div>
                                         <div class="metric">
-                                            <span class="metric-label">Coverage</span>
-                                            <span class="metric-value">500+ Conditions</span>
+                                            <span class="metric-label">Response Time</span>
+                                            <span class="metric-value">10s</span>
                                         </div>
                                     </div>
-                                    <div class="model-actions">
-                                        <button class="dashboard-btn dashboard-btn-primary" onclick="launchModel('symptom')">
-                                            <i class="fas fa-play"></i>
-                                            Launch Model
-                                        </button>
-                                        <button class="dashboard-btn dashboard-btn-outline" onclick="viewModelDetails('symptom')">
-                                            <i class="fas fa-info-circle"></i>
-                                            Details
-                                        </button>
-                                    </div>
                                 </div>
+                                <div class="model-actions">
+                                    <button class="dashboard-btn dashboard-btn-primary"
+                                        onclick="launchModel('symptom')">
+                                        <i class="fas fa-play"></i>
+                                        Launch Model
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Hypertension Model Section -->
+                <section class="dashboard-section model-section" id="hypertension-section" style="display: none;">
+                    <div class="dashboard-section-header">
+                        <button class="back-to-models-btn" onclick="goBackToModels()">
+                            <i class="fas fa-arrow-left"></i> Back to Models
+                        </button>
+                        <h2 class="dashboard-section-title">Hypertension Risk Predictor</h2>
+                        <p class="dashboard-section-subtitle">Advanced AI-powered assessment to predict hypertension risk based on clinical parameters</p>
+                    </div>
+                    <div class="dashboard-section-content" id="hypertension-content">
+                        <div class="predictor-form">
+                            <div class="form-header">
+                                <h2>Patient Information</h2>
+                                <p>Please fill in all the required fields to get an accurate risk assessment</p>
+                            </div>
+
+                            <div class="grid">
+                                <div class="form-group">
+                                    <label for="hyp-age">Age</label>
+                                    <input id="hyp-age" type="number" min="0" step="1" required placeholder="Enter age in years">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hyp-sex">Sex (1=male, 0=female)</label>
+                                    <input id="hyp-sex" type="number" min="0" max="1" step="1" required
+                                        placeholder="1 for male, 0 for female">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hyp-cp">Chest Pain Type (cp)</label>
+                                    <input id="hyp-cp" type="number" min="0" step="1" required placeholder="Chest pain type code">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hyp-trestbps">Resting BP (trestbps)</label>
+                                    <input id="hyp-trestbps" type="number" min="0" step="1" required
+                                        placeholder="Resting blood pressure">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hyp-chol">Cholesterol (chol)</label>
+                                    <input id="hyp-chol" type="number" min="0" step="1" required placeholder="Cholesterol level">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hyp-fbs">Fasting Blood Sugar (fbs, 1/0)</label>
+                                    <input id="hyp-fbs" type="number" min="0" max="1" step="1" required
+                                        placeholder="1 if >120 mg/dl, 0 otherwise">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hyp-restecg">Resting ECG (restecg)</label>
+                                    <input id="hyp-restecg" type="number" min="0" step="1" required placeholder="Resting ECG results">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hyp-thalach">Max Heart Rate (thalach)</label>
+                                    <input id="hyp-thalach" type="number" min="0" step="1" required
+                                        placeholder="Maximum heart rate achieved">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hyp-exang">Exercise Angina (exang, 1/0)</label>
+                                    <input id="hyp-exang" type="number" min="0" max="1" step="1" required
+                                        placeholder="1 if yes, 0 if no">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hyp-oldpeak">ST Depression (oldpeak)</label>
+                                    <input id="hyp-oldpeak" type="number" step="0.1" required
+                                        placeholder="ST depression induced by exercise">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hyp-slope">ST Slope (slope)</label>
+                                    <input id="hyp-slope" type="number" min="0" step="1" required
+                                        placeholder="Slope of peak exercise ST segment">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hyp-ca">Number of Vessels Colored (ca)</label>
+                                    <input id="hyp-ca" type="number" min="0" max="4" step="1" required
+                                        placeholder="Number of major vessels (0-4)">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hyp-thal">Thalassemia (thal)</label>
+                                    <input id="hyp-thal" type="number" min="0" step="1" required placeholder="Thalassemia type">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="btn btn-primary btn-lg" onclick="predictHypertension()">Predict Risk</button>
+                            </div>
+
+                            <div class="result-section">
+                                <h3 id="hyp-result"></h3>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Brain Cancer Model Section -->
+                <section class="dashboard-section model-section" id="brain-cancer-section" style="display: none;">
+                    <div class="dashboard-section-header">
+                        <button class="back-to-models-btn" onclick="goBackToModels()">
+                            <i class="fas fa-arrow-left"></i> Back to Models
+                        </button>
+                        <h2 class="dashboard-section-title">Brain Cancer Classifier</h2>
+                        <p class="dashboard-section-subtitle">Advanced AI-powered brain cancer classification using deep learning algorithms</p>
+                    </div>
+                    <div class="dashboard-section-content" id="brain-cancer-content">
+                        <div class="predictor-form">
+                            <div class="form-header">
+                                <h2>MRI Image Analysis</h2>
+                                <p>Upload an MRI brain image to get accurate classification and probability scores</p>
+                            </div>
+
+                            <div class="form-actions">
+                                <div class="file-input-container">
+                                    <input id="bc-file" type="file" accept="image/*">
+                                    <label for="bc-file" class="file-input-label">
+                                        <div class="file-input-icon">📁</div>
+                                        <div class="file-input-text">Choose MRI Image</div>
+                                        <div class="file-input-subtext">Drag & drop or click to browse (JPG, PNG, JPEG)</div>
+                                    </label>
+                                </div>
+                                <button class="btn btn-primary btn-lg" onclick="predictBrainCancer()" style="margin-top: 1.5rem;">Analyze Image</button>
+                            </div>
+
+                            <div class="result-section">
+                                <div class="preview-container">
+                                    <div class="preview"><img id="bc-preview" alt="Preview" style="display:none;"></div>
+                                </div>
+                                <h3 id="bc-result"></h3>
+                            </div>
+
+                            <div class="probabilities-section" style="display:none;">
+                                <table id="bc-probs" class="probabilities-table">
+                                    <thead><tr><th>Class</th><th>Probability</th></tr></thead>
+                                    <tbody id="bc-probs-body"></tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
@@ -342,6 +469,8 @@
             </div>
         </main>
     </div>
+
+    <div class="dashboard-overlay"></div>
 
     <!-- Model Details Modal -->
     <div id="model-details-modal" class="modal">
@@ -359,4 +488,5 @@
     <script src="js/main.js"></script>
     <script src="js/ai-models.js"></script>
 </body>
+
 </html>

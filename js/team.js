@@ -316,10 +316,43 @@ function createMetricElement(department, stats, avgRating) {
 
 // Initialize modals
 function initializeModals() {
-    // New member modal
-    const newMemberBtn = document.querySelector('.btn-primary');
-    if (newMemberBtn) {
-        newMemberBtn.addEventListener('click', () => showNewMemberModal());
+    // Add member button
+    const addMemberBtn = document.getElementById('add-member-btn');
+    if (addMemberBtn) {
+        addMemberBtn.addEventListener('click', () => showNewMemberModal());
+    }
+    
+    // Team settings button
+    const teamSettingsBtn = document.getElementById('team-settings-btn');
+    if (teamSettingsBtn) {
+        teamSettingsBtn.addEventListener('click', () => teamSettings());
+    }
+    
+    // Collaboration tool buttons
+    const teamChatBtn = document.getElementById('team-chat-btn');
+    if (teamChatBtn) {
+        teamChatBtn.addEventListener('click', () => openTeamChat());
+    }
+    
+    const sharedCalendarBtn = document.getElementById('shared-calendar-btn');
+    if (sharedCalendarBtn) {
+        sharedCalendarBtn.addEventListener('click', () => openSharedCalendar());
+    }
+    
+    const documentSharingBtn = document.getElementById('document-sharing-btn');
+    if (documentSharingBtn) {
+        documentSharingBtn.addEventListener('click', () => openDocumentSharing());
+    }
+    
+    const taskManagementBtn = document.getElementById('task-management-btn');
+    if (taskManagementBtn) {
+        taskManagementBtn.addEventListener('click', () => openTaskManagement());
+    }
+    
+    // Cancel member button
+    const cancelMemberBtn = document.getElementById('cancel-member-btn');
+    if (cancelMemberBtn) {
+        cancelMemberBtn.addEventListener('click', () => closeModal('new-member-modal'));
     }
     
     // Close modals when clicking outside
@@ -495,18 +528,54 @@ function importTeam() {
 function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
     notification.className = `notification ${type}`;
-    notification.textContent = message;
+    notification.innerHTML = `
+        <div class="notification-content">
+            <span>${message}</span>
+            <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+        </div>
+    `;
     
     document.body.appendChild(notification);
     
+    // Auto remove after 5 seconds
     setTimeout(() => {
-        notification.classList.add('show');
-    }, 100);
-    
-    setTimeout(() => {
-        notification.classList.remove('show');
-        setTimeout(() => {
-            document.body.removeChild(notification);
-        }, 300);
-    }, 3000);
+        if (notification.parentElement) {
+            notification.remove();
+        }
+    }, 5000);
+}
+
+// Team settings function
+function teamSettings() {
+    showNotification('Team settings panel opened', 'info');
+    // Add team settings functionality here
+}
+
+// Collaboration tool functions
+function openTeamChat() {
+    showNotification('Opening team chat...', 'info');
+    // Add team chat functionality here
+}
+
+function openSharedCalendar() {
+    showNotification('Opening shared calendar...', 'info');
+    // Add shared calendar functionality here
+}
+
+function openDocumentSharing() {
+    showNotification('Opening document sharing...', 'info');
+    // Add document sharing functionality here
+}
+
+function openTaskManagement() {
+    showNotification('Opening task management...', 'info');
+    // Add task management functionality here
+}
+
+// Close modal function
+function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.style.display = 'none';
+    }
 }

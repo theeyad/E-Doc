@@ -11,6 +11,12 @@ document.addEventListener('DOMContentLoaded', function() {
 function initializeAnalytics() {
     loadAnalyticsData();
     updateDashboardStats();
+    
+    // Add event listener for export button
+    const exportBtn = document.getElementById('export-analytics-btn');
+    if (exportBtn) {
+        exportBtn.addEventListener('click', exportAnalytics);
+    }
 }
 
 // Load analytics data from localStorage or use default data

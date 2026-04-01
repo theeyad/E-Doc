@@ -12,8 +12,8 @@ function initializeHomePage() {
   // Initialize smooth scrolling for navigation
   initializeSmoothScrolling();
 
-  // Initialize mobile menu toggle
-  initializeMobileMenu();
+  // Initialize scroll-based navigation highlighting
+  initializeScrollNavigation();
 
   // Initialize AI models preview
   initializeAIModelsPreview();
@@ -59,7 +59,7 @@ function handleContactSubmission(e) {
 }
 
 function initializeSmoothScrolling() {
-  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
 
   navLinks.forEach((link) => {
     link.addEventListener("click", function (e) {
@@ -73,9 +73,8 @@ function initializeSmoothScrolling() {
           behavior: "smooth",
           block: "start",
         });
-
-        // Update active navigation link
-        updateActiveNavLink(this);
+        
+        // The intersection observer will handle updating the active state
       }
     });
   });
@@ -83,43 +82,45 @@ function initializeSmoothScrolling() {
 
 function updateActiveNavLink(clickedLink) {
   // Remove active class from all nav links
-  document.querySelectorAll("nav a").forEach((link) => {
-    link.classList.remove("active");
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.remove('active');
   });
-
+  
   // Add active class to clicked link
-  clickedLink.classList.add("active");
+  clickedLink.classList.add('active');
 }
 
-function initializeMobileMenu() {
-  const mobileMenuToggle = document.querySelector(".mobile-menu-toggle");
-  const navMenu =
-    document.querySelector("nav .nav-links") ||
-    document.querySelector("nav .nav-menu");
-
-  if (mobileMenuToggle && navMenu) {
-    mobileMenuToggle.addEventListener("click", function () {
-      navMenu.classList.toggle("active");
-      this.classList.toggle("active");
-    });
-
-    // Close mobile menu when clicking on a link
-    const mobileNavLinks = navMenu.querySelectorAll("a");
-    mobileNavLinks.forEach((link) => {
-      link.addEventListener("click", function () {
-        navMenu.classList.remove("active");
-        mobileMenuToggle.classList.remove("active");
-      });
-    });
-
-    // Close mobile menu when clicking outside
-    document.addEventListener("click", function (e) {
-      if (!navMenu.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
-        navMenu.classList.remove("active");
-        mobileMenuToggle.classList.remove("active");
+function initializeScrollNavigation() {
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+  
+  // Create intersection observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const sectionId = entry.target.id;
+        
+        // Remove active class from all nav links
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+        });
+        
+        // Add active class to corresponding nav link
+        const activeLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
       }
     });
-  }
+  }, {
+    threshold: 0.3, // Trigger when 30% of section is visible
+    rootMargin: '-20% 0px -20% 0px' // Adjust trigger area
+  });
+  
+  // Observe all sections
+  sections.forEach(section => {
+    observer.observe(section);
+  });
 }
 
 function initializeAIModelsPreview() {

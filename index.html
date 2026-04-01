@@ -15,33 +15,36 @@
 <body>
     <!-- Header -->
     <header class="header">
-        <nav class="nav">
-            <div class="nav-brand">
-                <i class="fas fa-brain"></i>
-                <span>E-DOC</span>
-            </div>
-            <div class="nav-links nav-menu">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#features" class="nav-link">Features</a>
-                <a href="#ai-models" class="nav-link">AI Models</a>
-                <a href="community.html" class="nav-link">Community</a>
-                <a href="dashboard-new.html" class="nav-link">Dashboard</a>
-                <a href="#contact" class="nav-link">Contact</a>
-                <div class="auth-links">
-                    <a href="login.html" class="btn btn-outline">Login</a>
-                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <i class="fas fa-brain"></i>
+                    <span>E-DOC</span>
                 </div>
-                <div class="user-menu" style="display: none;">
-                    <div class="user-info">
-                        <span class="user-name">User</span>
-                        <button class="logout-btn btn btn-outline">Logout</button>
+                <div class="nav-links nav-menu">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#ai-models" class="nav-link">AI Models</a>
+                    <a href="#community" class="nav-link">Community</a>
+                    <a href="#dashboard" class="nav-link">Dashboard</a>
+                    <a href="#pricing" class="nav-link">Pricing</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <div class="auth-links">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                    <div class="user-menu hidden">
+                        <div class="user-info">
+                            <span class="user-name">User</span>
+                            <button class="logout-btn btn btn-outline">Logout</button>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <button class="mobile-menu-toggle" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
-            </button>
-        </nav>
+                <button class="mobile-menu-toggle" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
     </header>
 
     <!-- Home Section -->
@@ -131,7 +134,7 @@
     </section>
 
     <!-- AI Models Available Section (View Only) -->
-    <section id="ai-models" class="section ai-models" style="background-color: var(--bg-secondary);">
+    <section id="ai-models" class="section ai-models bg-secondary">
         <div class="container">
             <div class="section-title">
                 <h2>AI Models Available</h2>
@@ -144,43 +147,41 @@
                     <div class="model-icon">
                         <i class="fas fa-x-ray"></i>
                     </div>
-                    <h3>Radiology AI Suite</h3>
-                    <p>Advanced imaging analysis for X-rays, CT scans, MRIs, and ultrasounds</p>
+                    <h3>Hypertension</h3>
+                    <p>Hypertension Risk Predictor.</p>
                     <div class="model-stats">
-                        <span class="stat">Accuracy: 98.7%</span>
-                        <span class="stat">Response: <2s< /span>
+                        <span class="stat">Accuracy: 96.06%</span>
+                        <span class="stat">Response: less than 10s </span>
                     </div>
-                    <div class="model-status locked">
-                        <i class="fas fa-lock"></i>
-                        <span>Sign in to access</span>
-                    </div>
+                    <a href="ai-models.html" class="model-status available">
+                        <span>Use model</span>
+                    </a>
                 </div>
 
                 <div class="model-card">
                     <div class="model-icon">
                         <i class="fas fa-flask"></i>
                     </div>
-                    <h3>Lab Analysis AI</h3>
-                    <p>Comprehensive laboratory test interpretation and trend analysis</p>
+                    <h3>Brain Cancer</h3>
+                    <p>Brain Cancer Classifier.</p>
                     <div class="model-stats">
                         <span class="stat">Accuracy: 97.3%</span>
-                        <span class="stat">Response: <1s< /span>
+                        <span class="stat">Response: less than 8s </span>
                     </div>
-                    <div class="model-status locked">
-                        <i class="fas fa-lock"></i>
-                        <span>Sign in to access</span>
-                    </div>
+                    <a href="ai-models.html" class="model-status available">
+                        <span>Use model</span>
+                    </a>
                 </div>
 
                 <div class="model-card">
                     <div class="model-icon">
                         <i class="fas fa-heartbeat"></i>
                     </div>
-                    <h3>Cardiology AI</h3>
-                    <p>Specialized AI for cardiac imaging and ECG analysis</p>
+                    <h3>Stroke</h3>
+                    <p>Stroke Risk Predictor.</p>
                     <div class="model-stats">
                         <span class="stat">Accuracy: 99.1%</span>
-                        <span class="stat">Response: <3s< /span>
+                        <span class="stat">Response: less than 6s </span>
                     </div>
                     <div class="model-status locked">
                         <i class="fas fa-lock"></i>
@@ -192,11 +193,11 @@
                     <div class="model-icon">
                         <i class="fas fa-brain"></i>
                     </div>
-                    <h3>Neurology AI</h3>
-                    <p>Brain imaging analysis and neurological disorder detection</p>
+                    <h3>Diabetes</h3>
+                    <p>Diabetes Prediction Model.</p>
                     <div class="model-stats">
                         <span class="stat">Accuracy: 96.8%</span>
-                        <span class="stat">Response: <5s< /span>
+                        <span class="stat">Response: less than 10s </span>
                     </div>
                     <div class="model-status locked">
                         <i class="fas fa-lock"></i>
@@ -208,11 +209,11 @@
                     <div class="model-icon">
                         <i class="fas fa-microscope"></i>
                     </div>
-                    <h3>Pathology AI</h3>
-                    <p>Digital pathology analysis and tissue sample classification</p>
+                    <h3>Cardiovascular</h3>
+                    <p>Cardiovascular Disease Predictor.</p>
                     <div class="model-stats">
                         <span class="stat">Accuracy: 98.2%</span>
-                        <span class="stat">Response: <4s< /span>
+                        <span class="stat">Response: less than 7.5s </span>
                     </div>
                     <div class="model-status locked">
                         <i class="fas fa-lock"></i>
@@ -224,11 +225,11 @@
                     <div class="model-icon">
                         <i class="fas fa-dna"></i>
                     </div>
-                    <h3>Genomics AI</h3>
-                    <p>Genetic data analysis and variant interpretation</p>
+                    <h3>Lung and Colon Cancer</h3>
+                    <p>Lung and Colon Cancer Classifier.</p>
                     <div class="model-stats">
                         <span class="stat">Accuracy: 95.9%</span>
-                        <span class="stat">Response: <10s< /span>
+                        <span class="stat">Response: less than 10s </span>
                     </div>
                     <div class="model-status locked">
                         <i class="fas fa-lock"></i>
@@ -242,13 +243,89 @@
                     <i class="fas fa-user-plus"></i>
                     Sign Up to Access AI Models
                 </a>
-                <p style="margin-top: 1rem; color: var(--text-muted);">Free 14-day trial • No credit card required</p>
+                <p class="mt-1 text-muted">Free 14-day trial • No credit card required</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Join Our Medical Community</h2>
+                <p>Connect with healthcare professionals worldwide and share knowledge</p>
+            </div>
+
+            <div class="community-preview">
+                <div class="community-content">
+                    <div class="community-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>50,000+</h3>
+                            <p>Active Members</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3>150+</h3>
+                            <p>Countries</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3>10,000+</h3>
+                            <p>Case Discussions</p>
+                        </div>
+                    </div>
+
+                    <div class="community-features">
+                        <div class="feature-highlight">
+                            <div class="feature-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h3>Professional Network</h3>
+                                <p>Connect with specialists and healthcare professionals from around the world</p>
+                            </div>
+                        </div>
+                        <div class="feature-highlight">
+                            <div class="feature-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h3>Continuing Education</h3>
+                                <p>Access webinars, courses, and research papers to stay current with medical advances
+                                </p>
+                            </div>
+                        </div>
+                        <div class="feature-highlight">
+                            <div class="feature-icon">
+                                <i class="fas fa-microscope"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h3>Research Collaboration</h3>
+                                <p>Collaborate on research projects and contribute to medical breakthroughs</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="community-cta">
+                        <a href="community.html" class="btn btn-primary btn-large">
+                            <i class="fas fa-arrow-right"></i>
+                            Learn More
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Dashboard Section (Locked) -->
-    <section id="dashboard" class="section dashboard" style="background-color: var(--bg-tertiary);">
+    <section id="dashboard" class="section dashboard bg-tertiary">
         <div class="container">
             <div class="section-title">
                 <h2>Doctor's Dashboard</h2>
@@ -340,6 +417,83 @@
         </div>
     </section>
 
+    <!-- AI Features Section -->
+    <section id="pricing" class="section bg-secondary">
+        <div class="container">
+            <div class="section-title">
+                <h2>AI-Powered Healthcare Solutions</h2>
+                <p>Discover how our advanced AI technology can transform your medical practice</p>
+            </div>
+
+            <div class="ai-features-grid">
+                <div class="ai-feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Intelligent Diagnostics</h3>
+                    <p>Advanced AI algorithms analyze medical images and lab results with unprecedented accuracy,
+                        helping you make faster, more confident diagnoses.</p>
+                    <div class="feature-stats">
+                        <span class="stat"><i class="fas fa-check-circle"></i> 97%+ Accuracy</span>
+                        <span class="stat"><i class="fas fa-clock"></i> Real-time Analysis</span>
+                    </div>
+                </div>
+
+                <div class="ai-feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Medical Assistant</h3>
+                    <p>24/7 intelligent assistant that provides evidence-based recommendations, drug interactions, and
+                        clinical decision support.</p>
+                    <div class="feature-stats">
+                        <span class="stat"><i class="fas fa-comments"></i> Natural Language</span>
+                        <span class="stat"><i class="fas fa-shield-alt"></i> HIPAA Compliant</span>
+                    </div>
+                </div>
+
+                <div class="ai-feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Predictive Analytics</h3>
+                    <p>Machine learning models predict patient outcomes, identify risk factors, and suggest preventive
+                        measures before conditions worsen.</p>
+                    <div class="feature-stats">
+                        <span class="stat"><i class="fas fa-trending-up"></i> Early Detection</span>
+                        <span class="stat"><i class="fas fa-users"></i> Population Health</span>
+                    </div>
+                </div>
+
+                <div class="ai-feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Research Integration</h3>
+                    <p>Stay updated with the latest medical research and clinical trials, automatically integrated into
+                        your diagnostic workflow.</p>
+                    <div class="feature-stats">
+                        <span class="stat"><i class="fas fa-book-medical"></i> Latest Research</span>
+                        <span class="stat"><i class="fas fa-sync"></i> Auto-Updates</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-cta-section">
+                <div class="cta-content">
+                    <h3>Ready to Transform Your Practice?</h3>
+                    <p>Join thousands of healthcare professionals who are already using AI to improve patient outcomes
+                        and streamline their workflow.</p>
+                    <a href="pricing.html" class="btn btn-primary btn-large cta-button">
+                        <i class="fas fa-rocket"></i>
+                        Upgrade Your Journey with AI
+                    </a>
+                    <p class="cta-note">Start with a 14-day free trial • No credit card required</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Contact Us Section -->
     <section id="contact" class="section">
         <div class="container">
@@ -420,18 +574,20 @@
                             Send Message
                         </button>
                     </form>
+                    <div class="img">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Sign In/Up Section -->
-    <section class="section"
-        style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-lighter) 100%); color: white;">
+    <section class="section" class="gradient-primary">
         <div class="container">
             <div class="section-title">
-                <h2 style="color: white;">Ready to Transform Your Practice?</h2>
-                <p style="color: rgba(255, 255, 255, 0.9);">Join thousands of healthcare professionals already using AI
+                <h2 class="text-white">Ready to Transform Your Practice?</h2>
+                <p class="text-white-muted">Join thousands of healthcare professionals already using AI
                     to improve patient outcomes</p>
             </div>
 
@@ -448,11 +604,11 @@
                 <div class="auth-card">
                     <h3>New to the platform?</h3>
                     <p>Create your free account and start your AI journey</p>
-                    <a href="signup.html" class="btn btn-outline btn-large" style="color: white; border-color: white;">
+                    <a href="signup.html" class="btn btn-outline btn-large">
                         <i class="fas fa-user-plus"></i>
                         Sign Up Free
                     </a>
-                    <p style="margin-top: 1rem; opacity: 0.8;">No credit card required • 14-day free trial</p>
+                    <p class="mt-1 opacity-80">No credit card required • 14-day free trial</p>
                 </div>
             </div>
         </div>
@@ -505,7 +661,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 E-DOC. All rights reserved. | HIPAA Compliant | SOC 2 Type II Certified</p>
+                <p>&copy; 2025 E-DOC. All rights reserved.</p>
             </div>
         </div>
     </footer>

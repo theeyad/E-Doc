@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Doc - Hypertension Risk Predictor</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/Hypertension.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <i class="fas fa-brain"></i>
+                    <span>E-DOC</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="ai-models.html" class="nav-link">Back to Models</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Landing Section -->
+    <section class="hero hypertension">
+        <div class="hero-content">
+            <h1>Hypertension Risk Predictor</h1>
+            <p>Advanced AI-powered assessment to predict hypertension risk based on clinical parameters and patient data
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <div class="predictor-form">
+                <div class="form-header">
+                    <h2>Patient Information</h2>
+                    <p>Please fill in all the required fields to get an accurate risk assessment</p>
+                </div>
+
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input id="age" type="number" min="0" step="1" required placeholder="Enter age in years">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sex">Sex (1=male, 0=female)</label>
+                        <input id="sex" type="number" min="0" max="1" step="1" required
+                            placeholder="1 for male, 0 for female">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cp">Chest Pain Type (cp)</label>
+                        <input id="cp" type="number" min="0" step="1" required placeholder="Chest pain type code">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trestbps">Resting BP (trestbps)</label>
+                        <input id="trestbps" type="number" min="0" step="1" required
+                            placeholder="Resting blood pressure">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="chol">Cholesterol (chol)</label>
+                        <input id="chol" type="number" min="0" step="1" required placeholder="Cholesterol level">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fbs">Fasting Blood Sugar (fbs, 1/0)</label>
+                        <input id="fbs" type="number" min="0" max="1" step="1" required
+                            placeholder="1 if >120 mg/dl, 0 otherwise">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="restecg">Resting ECG (restecg)</label>
+                        <input id="restecg" type="number" min="0" step="1" required placeholder="Resting ECG results">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thalach">Max Heart Rate (thalach)</label>
+                        <input id="thalach" type="number" min="0" step="1" required
+                            placeholder="Maximum heart rate achieved">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exang">Exercise Angina (exang, 1/0)</label>
+                        <input id="exang" type="number" min="0" max="1" step="1" required
+                            placeholder="1 if yes, 0 if no">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="oldpeak">ST Depression (oldpeak)</label>
+                        <input id="oldpeak" type="number" step="0.1" required
+                            placeholder="ST depression induced by exercise">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="slope">ST Slope (slope)</label>
+                        <input id="slope" type="number" min="0" step="1" required
+                            placeholder="Slope of peak exercise ST segment">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ca">Number of Vessels Colored (ca)</label>
+                        <input id="ca" type="number" min="0" max="4" step="1" required
+                            placeholder="Number of major vessels (0-4)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thal">Thalassemia (thal)</label>
+                        <input id="thal" type="number" min="0" step="1" required placeholder="Thalassemia type">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary btn-lg" onclick="predict()">Predict Risk</button>
+                </div>
+
+                <div class="result-section">
+                    <h3 id="result"></h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Model Information</h4>
+                    <ul>
+                        <li>Accuracy: 94.8%</li>
+                        <li>Response Time: 2.3s</li>
+                        <li>Last Updated: August 2025</li>
+                        <li>Training Data: 10,000+ cases</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Clinical Parameters</h4>
+                    <ul>
+                        <li>Cardiovascular Risk Factors</li>
+                        <li>ECG Analysis</li>
+                        <li>Blood Chemistry</li>
+                        <li>Exercise Stress Testing</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Disclaimer</h4>
+                    <ul>
+                        <li>Consult healthcare professionals</li>
+                        <li>Results may vary</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 E-Doc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+    <script src="./js/Hypertension.js"></script>
+</body>
+
+</html>

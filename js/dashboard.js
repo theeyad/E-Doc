@@ -66,8 +66,8 @@ function initializeCharts() {
   const chartPlaceholders = document.querySelectorAll(".chart-placeholder");
   chartPlaceholders.forEach((placeholder) => {
     placeholder.innerHTML = `
-            <div style="text-align: center; color: var(--text-muted);">
-                <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+            <div class="chart-placeholder-content">
+                <i class="fas fa-chart-line chart-placeholder-icon"></i>
                 <p>Chart will be displayed here</p>
                 <small>Connect to your data source to view analytics</small>
             </div>
@@ -337,7 +337,9 @@ function initializeRecentActivities() {
 function loadActivities() {
   const savedActivities = localStorage.getItem("edoc_recent_activities");
   if (savedActivities) {
-    return JSON.parse(savedActivities);
+    const activities = JSON.parse(savedActivities);
+    // Ensure we only return max 3 activities even from saved data
+    return activities.slice(0, 3);
   }
 
   // Default activities
@@ -363,20 +365,6 @@ function loadActivities() {
       icon: "fa-calendar-check",
       priority: "medium",
     },
-    {
-      type: "patient_update",
-      text: "Patient records updated for Michael Brown",
-      time: "2 hours ago",
-      icon: "fa-user-edit",
-      priority: "low",
-    },
-    {
-      type: "ai_model",
-      text: "Diagnostic AI model updated to v2.1.3",
-      time: "3 hours ago",
-      icon: "fa-brain",
-      priority: "low",
-    },
   ];
 }
 
@@ -386,7 +374,10 @@ function displayActivities(activities) {
 
   container.innerHTML = "";
 
-  activities.forEach((activity) => {
+  // Limit to maximum 3 activities
+  const limitedActivities = activities.slice(0, 3);
+
+  limitedActivities.forEach((activity) => {
     const activityDiv = document.createElement("div");
     activityDiv.className = `activity-item ${activity.priority}`;
     activityDiv.innerHTML = `
@@ -426,9 +417,9 @@ function updateActivities() {
     const newActivity = generateRandomActivity();
     activities.unshift(newActivity);
 
-    // Keep only last 10 activities
-    if (activities.length > 10) {
-      activities.pop();
+    // Keep only last 3 activities
+    if (activities.length > 3) {
+      activities.splice(3); // Remove all items after index 3
     }
 
     // Save to localStorage

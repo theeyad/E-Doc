@@ -119,7 +119,7 @@ async function handleLogin(e) {
         MedicalAI.showAlert('Login successful! Welcome back.', 'success');
         
         // Redirect to dashboard or intended page
-        const redirectUrl = new URLSearchParams(window.location.search).get('redirect') || 'dashboard.html';
+        const redirectUrl = new URLSearchParams(window.location.search).get('redirect') || 'dashboard-new.html';
         setTimeout(() => {
             window.location.href = redirectUrl;
         }, 1000);
@@ -295,7 +295,7 @@ async function handleOAuthCallback(code, state) {
             
             // Redirect to dashboard
             setTimeout(() => {
-                window.location.href = 'dashboard.html';
+                window.location.href = 'dashboard-new.html';
             }, 1000);
         } else {
             throw new Error('Failed to authenticate');

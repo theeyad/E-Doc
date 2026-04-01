@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Patients - E-Doc</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -97,11 +98,11 @@
                             <i class="fas fa-plus"></i>
                             Add New Patient
                         </button>
-                        <button class="dashboard-btn dashboard-btn-outline" onclick="importPatients()">
+                        <button class="dashboard-btn dashboard-btn-outline" id="import-patients-btn">
                             <i class="fas fa-upload"></i>
                             Import
                         </button>
-                        <button class="dashboard-btn dashboard-btn-outline" onclick="exportPatients()">
+                        <button class="dashboard-btn dashboard-btn-outline" id="export-patients-btn">
                             <i class="fas fa-download"></i>
                             Export
                         </button>
@@ -332,7 +333,7 @@
                             <i class="fas fa-user-plus"></i>
                             Add Patient
                         </button>
-                        <button type="button" class="dashboard-btn dashboard-btn-outline" onclick="closeModal('new-patient-modal')">
+                        <button type="button" class="dashboard-btn dashboard-btn-outline" id="cancel-patient-btn">
                             Cancel
                         </button>
                     </div>

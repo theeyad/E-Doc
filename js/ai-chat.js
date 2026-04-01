@@ -18,6 +18,46 @@ function initializeAIChat() {
         chatInput.addEventListener('input', autoResizeTextarea);
         chatInput.addEventListener('keydown', handleKeyPress);
     }
+    
+    // Add event listeners for buttons
+    const clearChatBtn = document.getElementById('clear-chat-btn');
+    if (clearChatBtn) {
+        clearChatBtn.addEventListener('click', clearChat);
+    }
+    
+    const exportChatBtn = document.getElementById('export-chat-btn');
+    if (exportChatBtn) {
+        exportChatBtn.addEventListener('click', exportChat);
+    }
+    
+    const sendMessageBtn = document.getElementById('send-message-btn');
+    if (sendMessageBtn) {
+        sendMessageBtn.addEventListener('click', sendMessage);
+    }
+    
+    const generateReportBtn = document.getElementById('generate-report-btn');
+    if (generateReportBtn) {
+        generateReportBtn.addEventListener('click', generateReport);
+    }
+    
+    const scheduleFollowupBtn = document.getElementById('schedule-followup-btn');
+    if (scheduleFollowupBtn) {
+        scheduleFollowupBtn.addEventListener('click', scheduleFollowUp);
+    }
+    
+    const addToNotesBtn = document.getElementById('add-to-notes-btn');
+    if (addToNotesBtn) {
+        addToNotesBtn.addEventListener('click', addToNotes);
+    }
+    
+    // Add event listeners for suggestion buttons
+    const suggestionButtons = document.querySelectorAll('[data-suggestion]');
+    suggestionButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const suggestion = this.getAttribute('data-suggestion');
+            useSuggestion(suggestion);
+        });
+    });
 }
 
 // Setup chat input functionality

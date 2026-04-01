@@ -76,10 +76,12 @@ function setupModelActions() {
 
 // Launch AI model
 function launchModel(modelType) {
-    const modelInfo = getModelInfo(modelType);
+    // Hide the models list section
+    const modelsListSection = document.getElementById('models-list-section');
+    const targetSection = document.getElementById(`${modelType}-section`);
     
-    if (!modelInfo) {
-        alert('Model information not found.');
+    if (!targetSection) {
+        alert('Model not found.');
         return;
     }
     
@@ -95,30 +97,205 @@ function launchModel(modelType) {
         launchBtn.innerHTML = originalText;
         launchBtn.disabled = false;
         
-        // Redirect to appropriate page based on model type
-        switch(modelType) {
-            case 'diagnostic':
-                window.location.href = 'ai-reports.html?model=diagnostic';
-                break;
-            case 'imaging':
-                window.location.href = 'ai-reports.html?model=imaging';
-                break;
-            case 'treatment':
-                window.location.href = 'ai-reports.html?model=treatment';
-                break;
-            case 'drug-interaction':
-                window.location.href = 'ai-chat.html?model=drug-interaction';
-                break;
-            case 'research':
-                window.location.href = 'ai-chat.html?model=research';
-                break;
-            case 'symptom':
-                window.location.href = 'ai-chat.html?model=symptom';
-                break;
-            default:
-                window.location.href = 'ai-reports.html';
+        // Hide models list and show target model
+        modelsListSection.style.display = 'none';
+        targetSection.style.display = 'block';
+        
+        // Initialize model-specific functionality
+        if (modelType === 'hypertension') {
+            initializeHypertensionModel();
+        } else if (modelType === 'brain-cancer') {
+            initializeBrainCancerModel();
         }
-    }, 2000);
+    }, 1000);
+}
+
+// Function to go back to models list
+function goBackToModels() {
+    // Hide all model sections
+    const modelSections = document.querySelectorAll('[id$="-section"]:not(#models-list-section)');
+    modelSections.forEach(section => {
+        section.style.display = 'none';
+    });
+    
+    // Reset all launch button states
+    const launchBtns = document.querySelectorAll('[onclick*="launchModel"]');
+    launchBtns.forEach(btn => {
+        btn.innerHTML = '<i class="fas fa-play"></i> Launch Model';
+        btn.disabled = false;
+    });
+    
+    // Show models list
+    const modelsListSection = document.getElementById('models-list-section');
+    modelsListSection.style.display = 'block';
+}
+
+// Initialize Hypertension model functionality
+function initializeHypertensionModel() {
+    console.log('Hypertension model initialized');
+}
+
+// Initialize Brain Cancer model functionality
+function initializeBrainCancerModel() {
+    const fileInput = document.getElementById('bc-file');
+    const preview = document.getElementById('bc-preview');
+    const fileLabel = document.querySelector('label[for="bc-file"]');
+    
+    if (fileInput && fileLabel) {
+        // File input change handler
+        fileInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+                
+                // Update file input UI
+                const iconEl = fileLabel.querySelector('.file-input-icon');
+                const textEl = fileLabel.querySelector('.file-input-text');
+                if (iconEl && textEl) {
+                    iconEl.textContent = '✓';
+                    textEl.textContent = file.name;
+                }
+            }
+        });
+        
+        // Drag and drop functionality
+        fileLabel.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            fileLabel.classList.add('dragover');
+        });
+        
+        fileLabel.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            fileLabel.classList.remove('dragover');
+        });
+        
+        fileLabel.addEventListener('drop', function(e) {
+            e.preventDefault();
+            fileLabel.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                const event = new Event('change', { bubbles: true });
+                fileInput.dispatchEvent(event);
+            }
+        });
+    }
+    console.log('Brain Cancer model initialized');
+}
+
+// Utility function for Hypertension model
+function hypNum(id) {
+    const v = document.getElementById(id).value;
+    return v === "" ? null : Number(v);
+}
+
+// Hypertension prediction function
+async function predictHypertension() {
+    const resultElement = document.getElementById("hyp-result");
+    
+    resultElement.innerText = "Analyzing patient data...";
+    
+    // Collect all form data
+    const payload = {
+        age: hypNum("hyp-age"),
+        sex: hypNum("hyp-sex"),
+        cp: hypNum("hyp-cp"),
+        trestbps: hypNum("hyp-trestbps"),
+        chol: hypNum("hyp-chol"),
+        fbs: hypNum("hyp-fbs"),
+        restecg: hypNum("hyp-restecg"),
+        thalach: hypNum("hyp-thalach"),
+        exang: hypNum("hyp-exang"),
+        oldpeak: hypNum("hyp-oldpeak"),
+        slope: hypNum("hyp-slope"),
+        ca: hypNum("hyp-ca"),
+        thal: hypNum("hyp-thal")
+    };
+
+    // Validate all fields are filled
+    if (Object.values(payload).some(v => v === null || Number.isNaN(v))) {
+        resultElement.innerText = "Please fill in all fields with valid numbers.";
+        return;
+    }
+
+    try {
+        const res = await fetch("http://127.0.0.1:8000/predict", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+            const txt = await res.text();
+            throw new Error(txt || "Request failed");
+        }
+
+        const data = await res.json();
+        
+        const isHighRisk = data.prediction === 1;
+        const riskLevel = isHighRisk ? "High Risk" : "Low Risk";
+        const riskIcon = isHighRisk ? "⚠️" : "✅";
+        const probability = (data.probability * 100).toFixed(2);
+        
+        resultElement.innerText = `Prediction: ${riskIcon} ${riskLevel} (Probability: ${probability}%)`;
+        
+    } catch (err) {
+        resultElement.innerText = "Error: " + err.message;
+    }
+}
+
+// Brain Cancer prediction function
+async function predictBrainCancer() {
+    const fileInput = document.getElementById('bc-file');
+    const resultEl = document.getElementById('bc-result');
+    const probsTbl = document.getElementById('bc-probs');
+    const probsBody = document.getElementById('bc-probs-body');
+    
+    const file = fileInput.files?.[0];
+    if (!file) {
+        resultEl.textContent = "Please choose an image first.";
+        return;
+    }
+
+    const form = new FormData();
+    form.append("file", file);
+    
+    resultEl.textContent = "Analyzing MRI image...";
+
+    try {
+        const res = await fetch("http://127.0.0.1:8000/predict-image", {
+            method: "POST",
+            body: form
+        });
+
+        if (!res.ok) {
+            const txt = await res.text();
+            throw new Error(txt || "Request failed");
+        }
+
+        const data = await res.json();
+        resultEl.textContent = 
+            `Prediction: ${data.predicted_class} (Prob: ${(data.probability*100).toFixed(2)}%)`;
+
+        // Fill probabilities table
+        probsBody.innerHTML = "";
+        const entries = Object.entries(data.all_probabilities)
+            .sort((a,b) => b[1]-a[1]);
+        for (const [cls, p] of entries) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td>${cls}</td><td>${(p*100).toFixed(2)}%</td>`;
+            probsBody.appendChild(tr);
+        }
+        probsTbl.style.display = "table";
+    } catch (err) {
+        resultEl.textContent = "Error: " + err.message;
+    }
 }
 
 // View model details

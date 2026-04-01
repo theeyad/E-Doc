@@ -15,29 +15,31 @@
 <body>
     <!-- Header -->
     <header class="header">
-        <nav class="nav">
-            <div class="nav-brand">
-                <i class="fas fa-brain"></i>
-                <span>Global Medical AI Library</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="ai-tools.html" class="nav-link active">AI Tools</a></li>
-                <li><a href="assistant.html" class="nav-link">AI Assistant</a></li>
-                <li><a href="appointments.html" class="nav-link">Appointments</a></li>
-                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
-                <li><a href="reports.html" class="nav-link">Reports</a></li>
-            </ul>
-            <div class="nav-auth">
-                <a href="login.html" class="btn btn-outline">Login</a>
-                <a href="signup.html" class="btn btn-primary">Sign Up</a>
-            </div>
-            <div class="nav-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <i class="fas fa-brain"></i>
+                    <span>Global Medical AI Library</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="ai-tools.html" class="nav-link active">AI Tools</a></li>
+                    <li><a href="assistant.html" class="nav-link">AI Assistant</a></li>
+                    <li><a href="appointments.html" class="nav-link">Appointments</a></li>
+                    <li><a href="dashboard-new.html" class="nav-link">Dashboard</a></li>
+                    <li><a href="reports.html" class="nav-link">Reports</a></li>
+                </ul>
+                <div class="nav-auth">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <div class="nav-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
     </header>
 
     <!-- Main Content -->
@@ -70,7 +72,7 @@
                             <input type="file" id="imageInput" accept=".jpg,.jpeg,.png,.dcm" multiple>
                         </div>
 
-                        <div class="file-preview" id="imagePreview" style="display: none;">
+                        <div class="file-preview hidden" id="imagePreview">
                             <h4>Selected Images:</h4>
                             <div class="preview-grid" id="previewGrid"></div>
                         </div>
@@ -80,9 +82,9 @@
                         </button>
                     </div>
 
-                    <div class="results-section" id="imageResults" style="display: none;">
+                    <div class="results-section hidden" id="imageResults">
                         <h4>AI Analysis Results:</h4>
-                        <div class="loading-spinner" id="imageLoading" style="display: none;">
+                        <div class="loading-spinner hidden" id="imageLoading">
                             <div class="spinner"></div>
                             <p>Analyzing images with AI...</p>
                         </div>
@@ -145,9 +147,9 @@
                         </button>
                     </div>
 
-                    <div class="results-section" id="labResults" style="display: none;">
+                    <div class="results-section hidden" id="labResults">
                         <h4>AI Interpretation Results:</h4>
-                        <div class="loading-spinner" id="labLoading" style="display: none;">
+                        <div class="loading-spinner hidden" id="labLoading">
                             <div class="spinner"></div>
                             <p>Analyzing lab data with AI...</p>
                         </div>
@@ -179,7 +181,7 @@
                     <ul>
                         <li><a href="ai-tools.html">AI Tools</a></li>
                         <li><a href="assistant.html">AI Assistant</a></li>
-                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="dashboard-new.html">Dashboard</a></li>
                         <li><a href="reports.html">Reports</a></li>
                     </ul>
                 </div>

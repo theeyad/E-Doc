@@ -13,6 +13,41 @@ function initializeAIReports() {
         reportForm.addEventListener('submit', handleReportSubmission);
     }
     checkURLParameters();
+    
+    // Add event listeners for buttons
+    const importReportsBtn = document.getElementById('import-reports-btn');
+    if (importReportsBtn) {
+        importReportsBtn.addEventListener('click', importReports);
+    }
+    
+    const triggerFileUploadBtn = document.getElementById('trigger-file-upload-btn');
+    if (triggerFileUploadBtn) {
+        triggerFileUploadBtn.addEventListener('click', triggerFileUpload);
+    }
+    
+    const previewReportBtn = document.getElementById('preview-report-btn');
+    if (previewReportBtn) {
+        previewReportBtn.addEventListener('click', previewReport);
+    }
+    
+    const saveAsDraftBtn = document.getElementById('save-as-draft-btn');
+    if (saveAsDraftBtn) {
+        saveAsDraftBtn.addEventListener('click', saveAsDraft);
+    }
+    
+    const viewAllReportsBtn = document.getElementById('view-all-reports-btn');
+    if (viewAllReportsBtn) {
+        viewAllReportsBtn.addEventListener('click', viewAllReports);
+    }
+    
+    // Add event listeners for quick report options
+    const quickOptions = document.querySelectorAll('.quick-option[data-report-type]');
+    quickOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            const reportType = this.getAttribute('data-report-type');
+            quickReport(reportType);
+        });
+    });
 }
 
 function checkURLParameters() {
