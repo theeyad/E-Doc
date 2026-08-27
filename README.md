@@ -2,7 +2,7 @@
 
 A comprehensive frontend application for a medical AI platform that provides tools for medical image analysis, lab test interpretation, AI-powered medical assistance, and comprehensive reporting and dashboard functionality.
 
-## 🚀 Features
+## Features
 
 ### Core Functionality
 - **AI Tools**: Upload and analyze medical images (X-ray, MRI, CT) and lab test data
@@ -21,7 +21,7 @@ A comprehensive frontend application for a medical AI platform that provides too
 - **Form Validation**: Comprehensive client-side validation
 - **Error Handling**: User-friendly error messages and loading states
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript (ES6+)
 - **Charts**: Chart.js for data visualization
@@ -30,7 +30,7 @@ A comprehensive frontend application for a medical AI platform that provides too
 - **Icons**: Font Awesome for UI icons
 - **Backend Integration**: RESTful API calls using Fetch API
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ML4/
@@ -57,7 +57,7 @@ ML4/
 └── README.md                # This file
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - Modern web browser (Chrome, Firefox, Safari, Edge)
@@ -103,7 +103,7 @@ The frontend expects a Django backend with the following API endpoints:
 - `GET /api/dashboard-data/` - Dashboard analytics
 - `GET /api/case-comparator/` - Case comparison data
 
-## 🔧 Configuration
+## Configuration
 
 ### API Base URL
 Update the API base URL in `js/main.js`:
@@ -117,7 +117,7 @@ The application uses JWT tokens stored in localStorage:
 - `userRole`: User role (doctor, patient, lab, admin)
 - `userId`: Unique user identifier
 
-## 📱 Pages Overview
+## Pages Overview
 
 ### 1. Homepage (`index.html`)
 - Hero section explaining AI capabilities
@@ -160,7 +160,7 @@ The application uses JWT tokens stored in localStorage:
 - Password strength validation
 - Social login support (placeholder)
 
-## 🎨 Customization
+## Customization
 
 ### Styling
 - Main styles are in `css/styles.css`
@@ -178,7 +178,7 @@ The application uses JWT tokens stored in localStorage:
 3. Update navigation in `index.html`
 4. Add styles to `css/styles.css`
 
-## 🔒 Security Features
+## Security Features
 
 - **Input Validation**: Client-side form validation
 - **XSS Protection**: Sanitized user input
@@ -186,7 +186,7 @@ The application uses JWT tokens stored in localStorage:
 - **Rate Limiting**: Login attempt restrictions
 - **Secure Storage**: LocalStorage for non-sensitive data
 
-## 📊 Data Flow
+## Data Flow
 
 1. **User Input** → Form validation
 2. **API Request** → Backend processing
@@ -194,7 +194,7 @@ The application uses JWT tokens stored in localStorage:
 4. **UI Update** → Dynamic content rendering
 5. **State Management** → Local storage and session data
 
-## 🧪 Testing
+## Testing
 
 ### Manual Testing
 - Test all form submissions
@@ -208,7 +208,7 @@ The application uses JWT tokens stored in localStorage:
 - Safari 13+
 - Edge 80+
 
-## 🚀 Deployment
+## Deployment
 
 ### Production Considerations
 - Minify CSS and JavaScript files
@@ -225,7 +225,7 @@ const API_BASE_URL = 'https://your-production-api.com';
 const DEBUG_MODE = false;
 ```
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch
@@ -233,18 +233,18 @@ const DEBUG_MODE = false;
 4. Test thoroughly
 5. Submit a pull request
 
-## 📝 License
+## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 🆘 Support
+## Support
 
 For support and questions:
 - Check the documentation
 - Review the code comments
 - Open an issue on the repository
 
-## 🔮 Future Enhancements
+## Future Enhancements
 
 - **Real-time Notifications**: WebSocket integration
 - **Offline Support**: Service Worker implementation
@@ -253,7 +253,7 @@ For support and questions:
 - **Advanced Analytics**: More detailed reporting
 - **Mobile App**: React Native or Flutter version
 
-## 📚 Additional Resources
+## Additional Resources
 
 - [Chart.js Documentation](https://www.chartjs.org/)
 - [Cornerstone.js Documentation](https://cornerstonejs.org/)
